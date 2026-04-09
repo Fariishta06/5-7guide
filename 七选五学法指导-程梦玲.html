@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七选五拆题神器 - 把大象装进冰箱三步法</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 进度指示器 -->
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-steps">
+            <div class="step-dot active" data-step="1">
+                <span class="dot-icon">🎯</span>
+                <span class="dot-label">开篇引入</span>
+            </div>
+            <div class="step-dot" data-step="2">
+                <span class="dot-icon">📚</span>
+                <span class="dot-label">核心讲解</span>
+            </div>
+            <div class="step-dot" data-step="3">
+                <span class="dot-icon">✏️</span>
+                <span class="dot-label">真题实战</span>
+            </div>
+            <div class="step-dot" data-step="4">
+                <span class="dot-icon">🎉</span>
+                <span class="dot-label">总结巩固</span>
+            </div>
+        </div>
+        <button class="toggle-nav-btn" id="toggleNavBtn" onclick="toggleNav()" title="隐藏导航">
+            <span>👆</span>
+        </button>
+    </div>
+
+    <!-- 显示导航按钮（当导航隐藏时显示） -->
+    <button class="show-nav-btn hidden" id="showNavBtn" onclick="showNav()" title="显示导航">
+        <span>👇</span>
+    </button>
+
+    <!-- 主容器 -->
+    <main class="main-container">
+
+        <!-- 第一部分：开篇引入 -->
+        <section class="section active" id="section1">
+            <div class="section-header">
+                <h1 class="section-title">七选五，其实很简单！</h1>
+                <p class="section-subtitle">用"把大象装进冰箱"破解七选五难点</p>
+            </div>
+
+            <div class="intro-card">
+                <!-- 动画场景：大象和冰箱 -->
+                <div class="animation-scene">
+                    <div class="elephant-character">
+                        <div class="elephant-body">
+                            <span class="elephant-emoji">🐘</span>
+                            <div class="thought-bubble hidden" id="thoughtBubble">
+                                <span>🤔</span>
+                                <p>怎么进冰箱？</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fridge-container">
+                        <div class="fridge">
+                            <div class="fridge-door" id="fridgeDoor">
+                                <div class="fridge-handle"></div>
+                            </div>
+                            <div class="fridge-inside">
+                                <span class="inside-elephant hidden" id="insideElephant">🐘</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="brain-teaser">
+                    <div class="teaser-icon animated-elephant">
+                        <span class="elephant-bounce">🐘</span>
+                    </div>
+                    <h2>脑筋急转弯</h2>
+                    <p class="teaser-question">"把大象装进冰箱，需要几步？"</p>
+                    <div class="teaser-answer" id="teaserAnswer">
+                        <button class="reveal-btn" onclick="revealAnswerWithAnimation()">点击查看答案</button>
+                        <div class="answer-content hidden" id="answerContent">
+                            <div class="steps-visual animated-steps">
+                                <div class="step-item" data-step="1">
+                                    <div class="step-icon-anim">🚪</div>
+                                    <span class="step-num">1</span>
+                                    <span class="step-text">打开冰箱门</span>
+                                </div>
+                                <div class="step-arrow">→</div>
+                                <div class="step-item" data-step="2">
+                                    <div class="step-icon-anim">🐘</div>
+                                    <span class="step-num">2</span>
+                                    <span class="step-text">把大象装进去</span>
+                                </div>
+                                <div class="step-arrow">→</div>
+                                <div class="step-item" data-step="3">
+                                    <div class="step-icon-anim">✅</div>
+                                    <span class="step-num">3</span>
+                                    <span class="step-text">关上冰箱门</span>
+                                </div>
+                            </div>
+                            <p class="answer-summary">只需 <strong>3步</strong>！</p>
+                            <div class="success-animation hidden" id="successAnimation">
+                                <span class="success-emoji">🎉</span>
+                                <p>太棒了！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analogy-section">
+                    <div class="analogy-arrow">⬇️</div>
+                    <h3>🎯 类比衔接</h3>
+                    <p class="analogy-text">
+                        七选五与"装大象"的<strong>底层逻辑完全一致</strong>——<br>
+                        都是<span class="highlight">"有步骤、找关键、验结果"</span>
+                    </p>
+                    <p class="analogy-subtext">打破七选五"难、杂、乱"的刻板印象！</p>
+                </div>
+
+                <div class="method-overview">
+                    <h3>📋 核心总述</h3>
+                    <div class="method-cards">
+                        <div class="method-card">
+                            <div class="card-icon">🚪</div>
+                            <h4>打开冰箱门</h4>
+                            <p>定主线、划范围</p>
+                        </div>
+                        <div class="method-card">
+                            <div class="card-icon">🐘</div>
+                            <h4>把大象装进去</h4>
+                            <p>找线索、配选项</p>
+                        </div>
+                        <div class="method-card">
+                            <div class="card-icon">✅</div>
+                            <h4>关上冰箱门</h4>
+                            <p>代验证、排干扰</p>
+                        </div>
+                    </div>
+                    <p class="method-conclusion">无需盲目蒙题，跟着步骤走，精准匹配答案！</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-primary" onclick="nextSection()">开始学习三步法 →</button>
+            </div>
+        </section>
+
+        <!-- 第二部分：核心讲解 -->
+        <section class="section" id="section2">
+            <div class="section-header">
+                <h1 class="section-title">"把大象装进冰箱"三步法</h1>
+                <p class="section-subtitle">七选五解题核心方法论</p>
+            </div>
+
+            <!-- 步骤动画场景 -->
+            <div class="steps-animation-scene">
+                <div class="step-char" data-step="1">
+                    <span class="char-emoji">🚪</span>
+                    <div class="step-wave"></div>
+                </div>
+                <div class="step-arrow-anim">→</div>
+                <div class="step-char" data-step="2">
+                    <span class="char-emoji">🐘</span>
+                    <div class="step-wave"></div>
+                </div>
+                <div class="step-arrow-anim">→</div>
+                <div class="step-char" data-step="3">
+                    <span class="char-emoji">✅</span>
+                    <div class="step-wave"></div>
+                </div>
+            </div>
+
+            <!-- 步骤一：打开冰箱门 -->
+            <div class="step-detail" id="stepDetail1">
+                <div class="step-header">
+                    <div class="step-number">01</div>
+                    <div class="step-title-group">
+                        <h2>打开冰箱门</h2>
+                        <p class="step-subtitle">定主线、划范围（解题基础）</p>
+                    </div>
+                </div>
+
+                <div class="analogy-box">
+                    <div class="analogy-icon">🚪</div>
+                    <div class="analogy-content">
+                        <h4>类比解读</h4>
+                        <p>打开冰箱门，才能明确"要装什么、装在哪里"</p>
+                        <p class="analogy-match">→ 对应七选五"先明确文章核心，再锁定段落方向"</p>
+                    </div>
+                </div>
+
+                <div class="operation-box">
+                    <h4>📋 具体操作</h4>
+                    <ul class="operation-list">
+                        <li><span class="check-icon">✓</span>快速扫读全文，<strong>无需逐字精读</strong></li>
+                        <li><span class="check-icon">✓</span>重点读：<span class="highlight-text">首段首尾句</span>、<span class="highlight-text">每段首句</span></li>
+                    </ul>
+                </div>
+
+                <div class="goal-box">
+                    <h4>🎯 核心目标（摸清两个关键）</h4>
+                    <div class="goal-items">
+                        <div class="goal-item">
+                            <span class="goal-num">①</span>
+                            <div class="goal-content">
+                                <strong>文章整体主旨</strong>
+                                <span class="example">如："巴黎低成本旅游攻略"</span>
+                            </div>
+                        </div>
+                        <div class="goal-item">
+                            <span class="goal-num">②</span>
+                            <div class="goal-content">
+                                <strong>每段核心话题</strong>
+                                <span class="example">如："住宿、餐饮、交通、景点"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <span class="tip-icon">💡</span>
+                    <p><strong>小技巧：</strong>用1个关键词概括每段核心，避免后续找错方向</p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="prevSection()">← 返回</button>
+                    <button class="btn btn-primary" onclick="showStep(2)">下一步：把大象装进去 →</button>
+                </div>
+            </div>
+
+            <!-- 步骤二：把大象装进去 -->
+            <div class="step-detail hidden" id="stepDetail2">
+                <div class="step-header">
+                    <div class="step-number">02</div>
+                    <div class="step-title-group">
+                        <h2>把大象装进去</h2>
+                        <p class="step-subtitle">找线索、配选项（解题关键）</p>
+                    </div>
+                </div>
+
+                <div class="analogy-box">
+                    <div class="analogy-icon">🐘</div>
+                    <div class="analogy-content">
+                        <h4>类比解读</h4>
+                        <p>大象要精准放进冰箱，需匹配"冰箱尺寸"</p>
+                        <p class="analogy-match">→ 对应七选五"选项要匹配段落话题+逻辑线索"</p>
+                    </div>
+                </div>
+
+                <div class="clues-box">
+                    <h4>🔍 核心线索（重中之重）</h4>
+                    <div class="clue-cards">
+                        <div class="clue-card" onclick="toggleClueDetail(this)">
+                            <div class="clue-header">
+                                <span class="clue-icon">🔗</span>
+                                <h5>逻辑信号词</h5>
+                                <span class="clue-toggle">▼</span>
+                            </div>
+                            <div class="clue-detail">
+                                <p>转折、因果、并列等</p>
+                                <div class="word-tags">
+                                    <span class="word-tag">but</span>
+                                    <span class="word-tag">actually</span>
+                                    <span class="word-tag">so</span>
+                                    <span class="word-tag">however</span>
+                                    <span class="word-tag">therefore</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clue-card" onclick="toggleClueDetail(this)">
+                            <div class="clue-header">
+                                <span class="clue-icon">📝</span>
+                                <h5>词汇复现</h5>
+                                <span class="clue-toggle">▼</span>
+                            </div>
+                            <div class="clue-detail">
+                                <p>原词、同义词、近义词</p>
+                                <div class="word-tags">
+                                    <span class="word-tag">cost</span>
+                                    <span class="word-tag">inexpensive</span>
+                                    <span class="word-tag">cheap</span>
+                                    <span class="word-tag">price</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clue-card" onclick="toggleClueDetail(this)">
+                            <div class="clue-header">
+                                <span class="clue-icon">🧩</span>
+                                <h5>句式衔接</h5>
+                                <span class="clue-toggle">▼</span>
+                            </div>
+                            <div class="clue-detail">
+                                <p>句式相似、语义连贯</p>
+                                <p class="example-text">前文讲"花费"，选项也围绕"花费"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="operation-box">
+                    <h4>📋 操作要点</h4>
+                    <div class="operation-flow">
+                        <div class="flow-step">
+                            <span class="flow-num">1</span>
+                            <p>圈画空格前后的线索词</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-num">2</span>
+                            <p>结合段落核心</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-num">3</span>
+                            <p>筛选匹配的选项</p>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <span class="flow-num">4</span>
+                            <p>排除无关干扰项</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showStep(1)">← 上一步</button>
+                    <button class="btn btn-primary" onclick="showStep(3)">下一步：关上冰箱门 →</button>
+                </div>
+            </div>
+
+            <!-- 步骤三：关上冰箱门 -->
+            <div class="step-detail hidden" id="stepDetail3">
+                <div class="step-header">
+                    <div class="step-number">03</div>
+                    <div class="step-title-group">
+                        <h2>关上冰箱门</h2>
+                        <p class="step-subtitle">代验证、排干扰（解题保障）</p>
+                    </div>
+                </div>
+
+                <div class="analogy-box">
+                    <div class="analogy-icon">✅</div>
+                    <div class="analogy-content">
+                        <h4>类比解读</h4>
+                        <p>关上冰箱门，检查大象是否装稳、装对</p>
+                        <p class="analogy-match">→ 对应七选五"代入选项，验证逻辑通顺性"</p>
+                    </div>
+                </div>
+
+                <div class="verify-box">
+                    <h4>🔍 验证标准（3点必查）</h4>
+                    <div class="verify-items">
+                        <div class="verify-item">
+                            <div class="verify-icon">💬</div>
+                            <div class="verify-content">
+                                <h5>语义连贯</h5>
+                                <p>选项与前后文衔接自然，不生硬、不突兀</p>
+                            </div>
+                        </div>
+                        <div class="verify-item">
+                            <div class="verify-icon">🔄</div>
+                            <div class="verify-content">
+                                <h5>逻辑通顺</h5>
+                                <p>因果、转折等关系清晰，无矛盾</p>
+                                <span class="mini-tip">（如：转折词前后语义相反）</span>
+                            </div>
+                        </div>
+                        <div class="verify-item">
+                            <div class="verify-icon">✓</div>
+                            <div class="verify-content">
+                                <h5>语法正确</h5>
+                                <p>代入后句子时态、主谓一致，无语法错误</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <p><strong>注意：</strong>发现别扭、逻辑不通的选项，<span class="highlight-red">及时替换</span>，避免因粗心丢分！</p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showStep(2)">← 上一步</button>
+                    <button class="btn btn-primary" onclick="nextSection()">进入真题实战 →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三部分：真题实战 -->
+        <section class="section" id="section3">
+            <div class="section-header">
+                <h1 class="section-title">真题实战</h1>
+                <p class="section-subtitle">用"三步法"拆解巴黎旅游真题</p>
+            </div>
+
+            <!-- 实战动画场景：大象站在冰箱前思考 -->
+            <div class="practice-animation-scene">
+                <div class="thinking-scene">
+                    <div class="elephant-thinking">
+                        <span class="thinking-elephant-emoji">🐘</span>
+                        <div class="thought-bubble-practice">
+                            <span>🤔</span>
+                            <p>选哪个呢？</p>
+                        </div>
+                    </div>
+                    <div class="fridge-practice">
+                        <div class="fridge-door-practice"></div>
+                        <div class="fridge-body-practice">
+                            <span class="option-tag">A</span>
+                            <span class="option-tag">B</span>
+                            <span class="option-tag">C</span>
+                            <span class="option-tag">D</span>
+                            <span class="option-tag">E</span>
+                            <span class="option-tag">F</span>
+                            <span class="option-tag">G</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 做题步骤按钮 -->
+            <div class="step-buttons-bar">
+                <button class="step-btn" onclick="showStepDetail(1)">
+                    <span class="step-btn-icon">🚪</span>
+                    <span class="step-btn-text">步骤一：打开冰箱门</span>
+                </button>
+                <button class="step-btn" onclick="showStepDetail(2)">
+                    <span class="step-btn-icon">🐘</span>
+                    <span class="step-btn-text">步骤二：把大象装进去</span>
+                </button>
+                <button class="step-btn" onclick="showStepDetail(3)">
+                    <span class="step-btn-icon">✅</span>
+                    <span class="step-btn-text">步骤三：关上冰箱门</span>
+                </button>
+            </div>
+
+            <!-- 步骤详情弹窗 -->
+            <div class="step-detail-modal hidden" id="stepDetailModal1">
+                <div class="modal-overlay" onclick="closeStepDetail(1)"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>🚪 步骤一：打开冰箱门——定主线</h4>
+                        <button class="modal-close" onclick="closeStepDetail(1)">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="reading-guide">
+                            <h5>📖 快速阅读指南</h5>
+                            <ul>
+                                <li>读首段首尾句，抓主旨</li>
+                                <li>读每段首句，抓话题</li>
+                                <li>用1个关键词概括每段</li>
+                            </ul>
+                        </div>
+                        <div class="topic-summary-inline">
+                            <h5>🎯 文章结构</h5>
+                            <div class="topic-list">
+                                <div class="topic-row"><span>Para 1</span><span>引入：巴黎旅游可低成本实现</span></div>
+                                <div class="topic-row"><span>Para 2-3</span><span>住宿篇：省钱酒店推荐</span></div>
+                                <div class="topic-row"><span>Para 4</span><span>餐饮篇：实惠餐饮推荐</span></div>
+                                <div class="topic-row"><span>Para 5</span><span>交通篇：便捷交通方式</span></div>
+                                <div class="topic-row"><span>Para 6</span><span>景点篇：便宜或免费景点</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-detail-modal hidden" id="stepDetailModal2">
+                <div class="modal-overlay" onclick="closeStepDetail(2)"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>🐘 步骤二：把大象装进去——找线索、配选项</h4>
+                        <button class="modal-close" onclick="closeStepDetail(2)">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="clue-guide">
+                            <h5>🔍 核心线索</h5>
+                            <ul>
+                                <li><strong>逻辑信号词：</strong>but, actually, however, therefore</li>
+                                <li><strong>词汇复现：</strong>cost, price, inexpensive, cheap</li>
+                                <li><strong>代词指代：</strong>that, they, it</li>
+                            </ul>
+                        </div>
+                        <div class="operation-guide">
+                            <h5>📋 操作要点</h5>
+                            <ol>
+                                <li>圈画空格前后的线索词</li>
+                                <li>结合段落核心</li>
+                                <li>筛选匹配的选项</li>
+                                <li>排除无关干扰项</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-detail-modal hidden" id="stepDetailModal3">
+                <div class="modal-overlay" onclick="closeStepDetail(3)"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4>✅ 步骤三：关上冰箱门——代验证、排干扰</h4>
+                        <button class="modal-close" onclick="closeStepDetail(3)">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="verify-guide">
+                            <h5>🔍 验证标准（3点必查）</h5>
+                            <ul>
+                                <li><strong>语义连贯：</strong>选项与前后文衔接自然</li>
+                                <li><strong>逻辑通顺：</strong>因果、转折关系清晰</li>
+                                <li><strong>语法正确：</strong>时态、主谓一致</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 真题内容区域 -->
+            <div class="practice-main-content">
+                <div class="passage-container-full">
+                    <h4>📝 真题原文（关键词已标注）</h4>
+                    <div class="passage-text-full">
+                        <p class="paragraph-full" data-topic="introduction">
+                            <span class="para-num">Para 1</span>
+                            Paris is an ideal travel destination with its food, wine, shopping complexes and sightseeing spots. <span class="blank" data-num="16">____16____</span> <span class="keyword-tag" data-type="signal">Actually</span> it is possible to have a good time <span class="keyword-tag" data-type="theme">without spending a lot</span>.
+                        </p>
+                        <p class="paragraph-full" data-topic="accommodation">
+                            <span class="para-num">Para 2</span>
+                            Forget the large international hotels in the centre. Instead, get off the main streets. There are many hotels just two blocks away from the main tourist attractions, which <span class="keyword-tag" data-type="price">cost as little as US $35</span> a night each, including breakfast.
+                        </p>
+                        <p class="paragraph-full" data-topic="accommodation-detail">
+                            <span class="para-num">Para 3</span>
+                            <span class="blank" data-num="17">____17____</span> <span class="keyword-tag" data-type="signal">But</span> who needs more when the point of the trip is to be out in the streets? The real bonus is living among French people and experiencing their life.
+                        </p>
+                        <p class="paragraph-full" data-topic="food">
+                            <span class="para-num">Para 4</span>
+                            Seek out small, local cafes when you want a meal. They are at every street corner in the less fancy parts of town. Choose from the fixed-price dinner menus posted outside these cafes. Many have <span class="keyword-tag" data-type="price">prices as low as US $9 or US $10</span>. Drinks with meals are more expensive, especially beer and quality wine. But there are some reasonable alternatives. House wine is good: perhaps <span class="keyword-tag" data-type="price">a couple of dollars</span> per carafe. Coffee, thick and lovely, <span class="keyword-tag" data-type="price">costs US $2.50</span> a cup. <span class="blank" data-num="18">____18____</span>
+                        </p>
+                        <p class="paragraph-full" data-topic="transport">
+                            <span class="para-num">Para 5</span>
+                            Getting around Paris is easy and inexpensive. Walking is the best way to feel the street-life but when you start to tire, take the train. <span class="keyword-tag" data-type="topic">Subway tickets</span> for anywhere across the city <span class="keyword-tag" data-type="price">cost around a dollar</span> a trip and even less if you buy a multiple-ticket book. <span class="blank" data-num="19">____19____</span> All the <span class="keyword-tag" data-type="feature">maps and signposts</span> are easy to understand.
+                        </p>
+                        <p class="paragraph-full" data-topic="attractions">
+                            <span class="para-num">Para 6</span>
+                            <span class="blank" data-num="20">____20____</span> Passes can be bought at major subway stations and elsewhere. <span class="keyword-tag" data-type="topic">The Louvre</span> is an absolute must to visit. <span class="keyword-tag" data-type="topic">The Eiffel Tower</span> gives a great view of the city for <span class="keyword-tag" data-type="price">less than US $10</span>. You can't miss the street architecture, the surrounding atmosphere and the daily goings-on in Paris. More importantly, they <span class="keyword-tag" data-type="theme">cost nothing or little</span> to explore and experience.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 选项列表 -->
+                <div class="options-container-full">
+                    <h4>📋 选项列表</h4>
+                    <div class="options-list-full">
+                        <div class="option-item-full">
+                            <span class="option-label-full">A</span>
+                            <span class="option-text-full">The <span class="keyword-mark vocab">system</span> is <span class="keyword-mark feature">quick and efficient</span>.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">B</span>
+                            <span class="option-text-full">The breakfast features a local flavor.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">C</span>
+                            <span class="option-text-full"><span class="keyword-mark signal">But</span> some people are <span class="keyword-mark vocab">worried</span> about the high <span class="keyword-mark vocab">cost</span>.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">D</span>
+                            <span class="option-text-full">The <span class="keyword-mark vocab">admissions</span> to Paris' <span class="keyword-mark topic">attractions</span> are <span class="keyword-mark vocab">not costly</span>.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">E</span>
+                            <span class="option-text-full">Quality wine and tasty food are tough on the budget.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">F</span>
+                            <span class="option-text-full">The <span class="keyword-mark topic">rooms</span> with small bathrooms are clean and <span class="keyword-mark vocab">basic</span>.</span>
+                        </div>
+                        <div class="option-item-full">
+                            <span class="option-label-full">G</span>
+                            <span class="option-text-full"><span class="keyword-mark pronoun">That</span> <span class="keyword-mark vocab">totals</span> less than <span class="keyword-mark price">$15</span> per person for dinner and drinks.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 逐题解析 -->
+                <div class="questions-analysis-section">
+                    <h4>✏️ 逐题解析</h4>
+                    
+                    <!-- 16题 -->
+                    <div class="question-card" data-q="16">
+                        <div class="q-header" onclick="toggleQuestionCard(this)">
+                            <span class="q-num-badge">16</span>
+                            <span class="q-clue">Actually 转折 · cost/spending 主题</span>
+                            <span class="q-toggle">▼</span>
+                        </div>
+                        <div class="q-content hidden">
+                            <div class="q-context">
+                                <p>...sightseeing spots. <span class="blank-highlight">____16____</span> <span class="keyword-tag" data-type="signal">Actually</span> it is possible... <span class="keyword-tag" data-type="theme">without spending a lot</span>.</p>
+                            </div>
+                            <div class="q-thinking">
+                                <p><strong>思路：</strong>Actually表转折，后文说"不贵"，前文应说"担心贵"</p>
+                            </div>
+                            <div class="q-answer-box">
+                                <button class="show-ans-btn" onclick="showQuestionAnswer(16)">查看答案</button>
+                                <div class="ans-reveal hidden" id="ansReveal16">
+                                    <p class="ans-text">答案：C. But some people are worried about the high cost.</p>
+                                    <p class="ans-reason">✓ But与Actually呼应；worried/cost与spending同主题</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 17题 -->
+                    <div class="question-card" data-q="17">
+                        <div class="q-header" onclick="toggleQuestionCard(this)">
+                            <span class="q-num-badge">17</span>
+                            <span class="q-clue">But 转折 · rooms 话题</span>
+                            <span class="q-toggle">▼</span>
+                        </div>
+                        <div class="q-content hidden">
+                            <div class="q-context">
+                                <p><span class="blank-highlight">____17____</span> <span class="keyword-tag" data-type="signal">But</span> who needs more...</p>
+                            </div>
+                            <div class="q-thinking">
+                                <p><strong>思路：</strong>But后说"谁还需要更多"，暗示房间简单够用</p>
+                            </div>
+                            <div class="q-answer-box">
+                                <button class="show-ans-btn" onclick="showQuestionAnswer(17)">查看答案</button>
+                                <div class="ans-reveal hidden" id="ansReveal17">
+                                    <p class="ans-text">答案：F. The rooms with small bathrooms are clean and basic.</p>
+                                    <p class="ans-reason">✓ basic呼应who needs more；rooms与hotels同话题</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 18题 -->
+                    <div class="question-card" data-q="18">
+                        <div class="q-header" onclick="toggleQuestionCard(this)">
+                            <span class="q-num-badge">18</span>
+                            <span class="q-clue">That 指代 · totals 汇总</span>
+                            <span class="q-toggle">▼</span>
+                        </div>
+                        <div class="q-content hidden">
+                            <div class="q-context">
+                                <p>...<span class="keyword-tag" data-type="price">costs US $2.50</span> a cup. <span class="blank-highlight">____18____</span></p>
+                            </div>
+                            <div class="q-thinking">
+                                <p><strong>思路：</strong>段末总结句，前文列举多个价格，需用That指代并汇总</p>
+                            </div>
+                            <div class="q-answer-box">
+                                <button class="show-ans-btn" onclick="showQuestionAnswer(18)">查看答案</button>
+                                <div class="ans-reveal hidden" id="ansReveal18">
+                                    <p class="ans-text">答案：G. That totals less than $15 per person for dinner and drinks.</p>
+                                    <p class="ans-reason">✓ That指代前文；totals汇总；$15≈各项之和</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 19题 -->
+                    <div class="question-card" data-q="19">
+                        <div class="q-header" onclick="toggleQuestionCard(this)">
+                            <span class="q-num-badge">19</span>
+                            <span class="q-clue">system 话题 · 地铁优点</span>
+                            <span class="q-toggle">▼</span>
+                        </div>
+                        <div class="q-content hidden">
+                            <div class="q-context">
+                                <p><span class="keyword-tag" data-type="topic">Subway tickets</span>... <span class="keyword-tag" data-type="price">cost around a dollar</span>... <span class="blank-highlight">____19____</span> All the <span class="keyword-tag" data-type="feature">maps and signposts</span>...</p>
+                            </div>
+                            <div class="q-thinking">
+                                <p><strong>思路：</strong>前文讲票价便宜，后文讲地图易理解，中间应讲地铁系统优点</p>
+                            </div>
+                            <div class="q-answer-box">
+                                <button class="show-ans-btn" onclick="showQuestionAnswer(19)">查看答案</button>
+                                <div class="ans-reveal hidden" id="ansReveal19">
+                                    <p class="ans-text">答案：A. The system is quick and efficient.</p>
+                                    <p class="ans-reason">✓ system指地铁；quick/efficient是优点，与前后文并列</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 20题 -->
+                    <div class="question-card" data-q="20">
+                        <div class="q-header" onclick="toggleQuestionCard(this)">
+                            <span class="q-num-badge">20</span>
+                            <span class="q-clue">admissions 门票 · 总领句</span>
+                            <span class="q-toggle">▼</span>
+                        </div>
+                        <div class="q-content hidden">
+                            <div class="q-context">
+                                <p><span class="blank-highlight">____20____</span> ...<span class="keyword-tag" data-type="topic">The Louvre</span>... <span class="keyword-tag" data-type="topic">The Eiffel Tower</span>... <span class="keyword-tag" data-type="price">less than US $10</span>...</p>
+                            </div>
+                            <div class="q-thinking">
+                                <p><strong>思路：</strong>段首总领句，后文讲各景点门票不贵，应总述"门票不贵"</p>
+                            </div>
+                            <div class="q-answer-box">
+                                <button class="show-ans-btn" onclick="showQuestionAnswer(20)">查看答案</button>
+                                <div class="ans-reveal hidden" id="ansReveal20">
+                                    <p class="ans-text">答案：D. The admissions to Paris' attractions are not costly.</p>
+                                    <p class="ans-reason">✓ admissions=门票；not costly与后文less than $10呼应</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 完整答案验证 -->
+                <div class="full-answer-section">
+                    <h4>📝 完整答案验证</h4>
+                    <button class="toggle-full-answer-btn" onclick="toggleFullAnswer()">显示完整答案</button>
+                    <div class="full-answer-content hidden" id="fullAnswerContent">
+                        <div class="answer-para">
+                            <span class="ans-para-num">Para 1</span>
+                            <p>...<span class="ans-highlight">But some people are worried about the high cost.</span> <span class="keyword-tag" data-type="signal">Actually</span> it is possible... <span class="keyword-tag" data-type="theme">without spending a lot</span>.</p>
+                        </div>
+                        <div class="answer-para">
+                            <span class="ans-para-num">Para 3</span>
+                            <p><span class="ans-highlight">The rooms with small bathrooms are clean and basic.</span> <span class="keyword-tag" data-type="signal">But</span> who needs more...</p>
+                        </div>
+                        <div class="answer-para">
+                            <span class="ans-para-num">Para 4</span>
+                            <p>...<span class="ans-highlight">That totals less than $15 per person for dinner and drinks.</span></p>
+                        </div>
+                        <div class="answer-para">
+                            <span class="ans-para-num">Para 5</span>
+                            <p>...<span class="ans-highlight">The system is quick and efficient.</span> All the <span class="keyword-tag" data-type="feature">maps and signposts</span>...</p>
+                        </div>
+                        <div class="answer-para">
+                            <span class="ans-para-num">Para 6</span>
+                            <p><span class="ans-highlight">The admissions to Paris' attractions are not costly.</span> Passes can be bought... <span class="keyword-tag" data-type="topic">The Louvre</span>... <span class="keyword-tag" data-type="topic">The Eiffel Tower</span>...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevSection()">← 返回</button>
+                <button class="btn btn-primary" onclick="nextSection()">查看总结 →</button>
+            </div>
+        </section>
+
+        <!-- 第四部分：整体总结 -->
+        <section class="section" id="section4">
+            <div class="section-header">
+                <h1 class="section-title">三步法口诀+易错提醒</h1>
+                <p class="section-subtitle">巩固记忆，避开高频坑</p>
+            </div>
+
+            <!-- 庆祝动画场景 -->
+            <div class="celebration-scene">
+                <div class="trophy">🏆</div>
+                <div class="confetti-container">
+                    <span class="confetti" style="--delay:0s;--left:10%">🎊</span>
+                    <span class="confetti" style="--delay:0.3s;--left:30%">✨</span>
+                    <span class="confetti" style="--delay:0.6s;--left:50%">🎉</span>
+                    <span class="confetti" style="--delay:0.9s;--left:70%">⭐</span>
+                    <span class="confetti" style="--delay:1.2s;--left:90%">🎊</span>
+                </div>
+                <div class="success-elephant">
+                    <span>🐘</span>
+                    <div class="sparkle">✨</div>
+                </div>
+            </div>
+
+            <div class="mnemonic-section">
+                <h3>🎯 核心口诀（便于记忆）</h3>
+                <div class="mnemonic-cards">
+                    <div class="mnemonic-card">
+                        <div class="mnemonic-icon">🚪</div>
+                        <h4>打开冰箱门</h4>
+                        <p class="mnemonic-rhyme">先看首尾，定主题</p>
+                    </div>
+                    <div class="mnemonic-card">
+                        <div class="mnemonic-icon">🐘</div>
+                        <h4>把大象装进去</h4>
+                        <p class="mnemonic-rhyme">抓线索，配选项</p>
+                    </div>
+                    <div class="mnemonic-card">
+                        <div class="mnemonic-icon">✅</div>
+                        <h4>关上冰箱门</h4>
+                        <p class="mnemonic-rhyme">代验证，查通顺</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mistakes-section">
+                <h3>⚠️ 易错提醒（避开高频坑）</h3>
+                <div class="mistake-items">
+                    <div class="mistake-item">
+                        <div class="mistake-icon">❌</div>
+                        <div class="mistake-content">
+                            <h4>不跳过"打开冰箱门"</h4>
+                            <p>避免不读首尾，直接找选项，导致偏离主线</p>
+                        </div>
+                    </div>
+                    <div class="mistake-item">
+                        <div class="mistake-icon">❌</div>
+                        <div class="mistake-content">
+                            <h4>不盲目依赖"词汇复现"</h4>
+                            <p>需结合逻辑信号词，避免被干扰项误导</p>
+                        </div>
+                    </div>
+                    <div class="mistake-item">
+                        <div class="mistake-icon">❌</div>
+                        <div class="mistake-content">
+                            <h4>不偷懒"关上冰箱门"</h4>
+                            <p>代入验证是避免丢分的关键，不可省略</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <div class="message-icon">🎉</div>
+                <h3>终极寄语</h3>
+                <p class="message-text">
+                    七选五核心是<span class="highlight">"逻辑匹配"</span>，<br>
+                    掌握"大象装冰箱"三步法，多练真题，<br>
+                    就能从<span class="highlight-red">"盲蒙"</span>到<span class="highlight-green">"稳对"</span>！
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="prevSection()">← 返回真题</button>
+                <button class="btn btn-primary" onclick="restart()">🔄 重新开始</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
